@@ -412,3 +412,25 @@
   #consult .mast-meta-multi{flex-direction:column;align-items:flex-end;gap:2px;}
   #consult .mast-meta-multi .tel{font-size:12px;}
 }
+
+
+/* ============================================================================
+   EMBED MODE — the funnel mounted inside sagehairclinic.com/free-consultation/
+   via <iframe src="/c/consult?embed=1">.
+
+   The host page supplies the H1, the consultation explainer, the in-person /
+   virtual copy and the site chrome. Everything here that would duplicate that
+   is hidden, leaving the booking funnel itself as the entire frame contents.
+   Nothing is deleted: the standalone /c/consult route renders unchanged.
+
+   Background is transparent so the host's section colour shows through rather
+   than a hard-edged panel inside the frame.
+   ========================================================================== */
+#consult.embed .masthead,
+#consult.embed .consult-footer,
+#consult.embed .pitch,
+#consult.embed .skip { display: none !important; }
+
+#consult.embed { background: transparent; min-height: 0; }
+#consult.embed .shell { padding-top: 0; padding-bottom: 0; max-width: none; }
+#consult.embed .formwrap { margin: 0; }

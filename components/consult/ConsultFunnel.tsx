@@ -129,6 +129,39 @@ export default function ConsultFunnel() {
     if (seed.office && STEPS[0].id === 'office') setStep(1)
   }, [])
 
+  /* ---- embedded height reporting --------------------------------------
+     The WordPress consult page embeds this funnel as an iframe
+     (/c/consult?embed=1). The host cannot measure our height across
+     origins, so we post it on every change and let it resize us.
+
+     Only a NUMBER ever leaves this frame. No answer, no contact detail and
+     no pattern selection is ever posted, which is why targetOrigin '*' is
+     acceptable here; and nothing inbound is read, so the parent cannot
+     reach into the funnel. Do not widen this to send anything else (§11).
+
+     The interval is a failsafe: a font swap or a late-loading stage image
+     can change height without tripping the observer. */
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.parent === window) return
+    const send = () => {
+      try {
+        window.parent.postMessage({
+          type: 'effvit:consult:height',
+          height: Math.ceil(document.documentElement.scrollHeight),
+        }, '*')
+      } catch {}
+    }
+    send()
+    const ro = new ResizeObserver(send)
+    ro.observe(document.documentElement)
+    ro.observe(document.body)
+    const tick = setInterval(send, 1000)
+    window.addEventListener('load', send)
+    return () => {
+      ro.disconnect(); clearInterval(tick); window.removeEventListener('load', send)
+    }
+  }, [])
+
   useEffect(() => {
     if (cooldown <= 0) return
     const t = setTimeout(() => setCooldown((c) => c - 1), 1000)

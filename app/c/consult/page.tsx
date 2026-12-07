@@ -52,12 +52,24 @@ export const metadata: Metadata = {
   twitter: {},
 }
 
-export default function ConsultPage() {
-  return (
-    <div id="consult">
-      <GaTag />
-      <a className="skip" href="#consult-book">Skip to the booking form</a>
+/* `embed` is set by the WordPress consult page, which mounts this route in an
+   iframe. In that mode the host already renders the site header, nav, phone
+   numbers, the H1 and the footer, so rendering ours inside the frame would
+   duplicate every one of them and put a second H1 on an indexed page. The
+   chrome is HIDDEN in CSS rather than removed here: the standalone route is
+   unchanged and still carries all of it. */
+export default async function ConsultPage(
+  { searchParams }: { searchParams: Promise<{ embed?: string }> },
+) {
+  const sp = await searchParams
+  const embed = sp?.embed === '1'
 
+  return (
+    <div id="consult" className={embed ? 'embed' : undefined}>
+      <GaTag />
+      {!embed && <a className="skip" href="#consult-book">Skip to the booking form</a>}
+
+      {!embed && (
       <header className="masthead">
         <a className="mark" href={CONSULT.siteUrl} aria-label={CONSULT.practice}>
           <Wordmark className="wordmark" />
@@ -77,8 +89,10 @@ export default function ConsultPage() {
           )}
         </div>
       </header>
+      )}
 
       <main className="shell">
+        {!embed && (
         <section className="pitch">
           <h1 className="statement" style={{ marginTop: 0 }}>
             {CONSULT.headline}
@@ -143,12 +157,14 @@ export default function ConsultPage() {
             ))}
           </div>
         </section>
+        )}
 
         <section className="formwrap" id="consult-book">
           <ConsultFunnel />
         </section>
       </main>
 
+      {!embed && (
       <footer className="consult-footer">
         <p className="cf-name">{CONSULT.practice}</p>
         <p className="cf-line">
@@ -175,6 +191,7 @@ export default function ConsultPage() {
           {CONSULT.termsUrl && <a href={CONSULT.termsUrl}>Terms of Service</a>}
         </nav>
       </footer>
+      )}
     </div>
   )
 }
