@@ -432,5 +432,22 @@
 #consult.embed .skip { display: none !important; }
 
 #consult.embed { background: transparent; min-height: 0; }
-#consult.embed .shell { padding-top: 0; padding-bottom: 0; max-width: none; }
-#consult.embed .formwrap { margin: 0; }
+
+/* The standalone layout is a TWO-COLUMN grid above 1040px: the pitch on the
+   left, the funnel on the right. Embed mode does not render the pitch, so the
+   funnel becomes the first grid item, auto-placement drops it into column one,
+   and column two sits empty - the funnel renders jammed against the left edge
+   with half the frame blank. Collapse to a single centered column instead.
+   Found by looking at the rendered page, not by reading this file. */
+#consult.embed .shell {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 560px;
+  margin: 0 auto;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+@media (min-width: 1040px) {
+  #consult.embed .shell { grid-template-columns: minmax(0, 1fr); }
+  #consult.embed .formwrap { padding: 0 0 8px; }
+}
+#consult.embed .formwrap { margin: 0; padding: 0 0 8px; }
