@@ -145,9 +145,26 @@ export default function ConsultFunnel() {
     if (typeof window === 'undefined' || window.parent === window) return
     const send = () => {
       try {
+        /* documentElement.scrollHeight alone is NOT reliable here. The host
+           sets the frame's height from whatever we report, which changes our
+           viewport, which changes what documentElement measures — the loop
+           settles SHORT and the last control gets clipped. Measured 615px
+           against taller content at 390px wide, which cut the submit button
+           in half on mobile. Take the max of every signal, and prefer the
+           content root's own box. */
+        const d = document
+        const root = d.getElementById('consult')
+        const h = Math.max(
+          root ? Math.ceil(root.getBoundingClientRect().height) : 0,
+          root ? root.offsetHeight : 0,
+          d.body ? d.body.scrollHeight : 0,
+          d.body ? d.body.offsetHeight : 0,
+          d.documentElement.scrollHeight,
+          d.documentElement.offsetHeight,
+        )
         window.parent.postMessage({
           type: 'effvit:consult:height',
-          height: Math.ceil(document.documentElement.scrollHeight),
+          height: h + 8,
         }, '*')
       } catch {}
     }
