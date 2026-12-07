@@ -162,9 +162,16 @@ export default function ConsultFunnel() {
           d.documentElement.scrollHeight,
           d.documentElement.offsetHeight,
         )
+        /* The buffer is not arbitrary. Every signal above misses a bottom
+           margin that collapses out of the measured box: at 390px wide the
+           max read 631px while the funnel's true rendered content bottom,
+           measured from a standalone capture, was 657px. That 26px gap
+           clipped the submit button in half. 48px clears it with room, and
+           over-reporting is harmless - it shows as a little extra panel
+           background, where under-reporting hides a control. */
         window.parent.postMessage({
           type: 'effvit:consult:height',
-          height: h + 8,
+          height: h + 48,
         }, '*')
       } catch {}
     }
