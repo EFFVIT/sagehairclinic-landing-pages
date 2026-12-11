@@ -104,7 +104,7 @@ export default function ArtasMetaLP({
           Was wired to no pool at all before this fix — every visitor saw the
           static line regardless of paid session, so no /m/artas call could
           ever be gclid-matched. */}
-      <DniSwap client="sage-metuchen" defaultDigits="7326318461" />
+      <DniSwap client="sage-metuchen" defaultDigits="8483087923" />
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="shc-proc-hero" id="form" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -131,8 +131,8 @@ export default function ArtasMetaLP({
             <a href="#form" style={{ background: FOREST, color: WHITE, fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 15, borderRadius: 62, padding: '13px 20px', textDecoration: 'none', whiteSpace: 'nowrap' as const }}>
               Book a Free Consultation
             </a>
-            <a href="tel:+18483087293" style={{ color: WHITE, fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase' as const, textDecoration: 'none', whiteSpace: 'nowrap' as const }}>
-              Call Us +1 848-308-7293
+            <a href="tel:+18483087923" style={{ color: WHITE, fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase' as const, textDecoration: 'none', whiteSpace: 'nowrap' as const }}>
+              Call Us +1 848-308-7923
             </a>
           </div>
         </div>
@@ -166,8 +166,8 @@ export default function ArtasMetaLP({
                 <HeroSchedulerToggle
                   office="metuchen"
                   label="Metuchen"
-                  phoneHref="tel:+18483087293"
-                  phoneDisplay="+1 848-308-7293"
+                  phoneHref="tel:+18483087923"
+                  phoneDisplay="+1 848-308-7923"
                 />
               </div>
             </div>
