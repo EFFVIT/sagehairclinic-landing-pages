@@ -34,6 +34,11 @@ const SINGLE = CONSULT as unknown as {
   address?: string; city?: string; officeShort?: string; inPersonWhere?: string
 }
 
+/* Optional practice-written note under the confirmation. Read through a cast
+   for the same reason as SINGLE: most configs on the fleet do not carry it,
+   and absent means the page renders exactly as it did before. */
+const NOTE = (CONSULT as unknown as { confirmationNote?: string | null }).confirmationNote
+
 const OFFICE_ADDR = Object.fromEntries(
   OFFICES.map((o) => [o.key, { address: o.address, city: o.city, officeShort: o.officeShort }])
 )
@@ -96,6 +101,7 @@ export default async function ThankYou() {
           ) : (
             <BookingSummary address={SINGLE.address} city={SINGLE.city} />
           )}
+          {NOTE && <p className="thanks-sub">{NOTE}</p>}
         </section>
 
         {/* ---------------------------------------------------------------
