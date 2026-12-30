@@ -119,13 +119,18 @@ export const CONSULT = {
   /* Verified HTTP 200 on 2026-09-25. */
   postsApi: 'https://sagehairclinic.com/wp-json/wp/v2/posts?per_page=3&_fields=id,link,date,title',
 
-  /* Shown on the thank-you page under the booking confirmation. Optional:
-     a config without it keeps the shared page exactly as it was. Wording is
-     the practice's own (Ashley, Moorestown, 2026-12-07), with "to confirm
-     your appointment" removed because the booking is already confirmed;
-     approved by Nicole 2026-12-23 (ClickUp 1k5mmqpx12v). Do not reword
-     without her. */
-  confirmationNote: 'Thank you for booking your complimentary consultation with Sage Hair Clinic. A member of our team will reach out before your visit to answer any questions. At your consultation, our hair restoration specialist will evaluate your hair and scalp, talk through your goals, and walk you through the treatment options that fit you best.' as string | null,
+  /* Thank-you page "What to expect" text, in place of the awaiting-copy
+     notice. Optional: a config without it keeps the shared page exactly as it
+     was. Wording is the practice's own (Ashley, Moorestown, 2026-12-07), with
+     "to confirm your appointment" removed because the booking is already
+     confirmed; approved by Nicole 2026-12-23, moved here from under the
+     confirmation 2026-12-30 (ClickUp 1k5mmqpx12v). Do not reword without her. */
+  whatToExpect:'Thank you for booking your complimentary consultation with Sage Hair Clinic. A member of our team will reach out before your visit to answer any questions. At your consultation, our hair restoration specialist will evaluate your hair and scalp, talk through your goals, and walk you through the treatment options that fit you best.' as string | null,
+
+  /* Hides the thank-you "What patients say" section, heading included,
+     until Sage supplies real testimonials with releases on file (Nicole,
+     2026-12-30, ClickUp 1k5mmqpx12v). */
+  hideTestimonials: true,
 
   /* Rendered verbatim on the page. Deliberately not a hardcoded day range:
      both offices publish Monday to Friday today, but the calendar is the system
