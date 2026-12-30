@@ -34,10 +34,13 @@ const SINGLE = CONSULT as unknown as {
   address?: string; city?: string; officeShort?: string; inPersonWhere?: string
 }
 
-/* Optional practice-written note under the confirmation. Read through a cast
-   for the same reason as SINGLE: most configs on the fleet do not carry it,
-   and absent means the page renders exactly as it did before. */
-const NOTE = (CONSULT as unknown as { confirmationNote?: string | null }).confirmationNote
+/* Optional practice-written "What to expect" text and a switch to hide the
+   testimonials section. Read through a cast for the same reason as SINGLE:
+   most configs on the fleet do not carry them, and absent means the page
+   renders exactly as it did before. */
+const OPT = CONSULT as unknown as { whatToExpect?: string | null; hideTestimonials?: boolean }
+const EXPECT = OPT.whatToExpect
+const HIDE_TESTIMONIALS = OPT.hideTestimonials === true
 
 const OFFICE_ADDR = Object.fromEntries(
   OFFICES.map((o) => [o.key, { address: o.address, city: o.city, officeShort: o.officeShort }])
@@ -101,7 +104,6 @@ export default async function ThankYou() {
           ) : (
             <BookingSummary address={SINGLE.address} city={SINGLE.city} />
           )}
-          {NOTE && <p className="thanks-sub">{NOTE}</p>}
         </section>
 
         {/* ---------------------------------------------------------------
@@ -110,15 +112,23 @@ export default async function ThankYou() {
             The practice has to write this. Describing a consultation we have
             not been told the shape of is exactly how an "instrument reading"
             a practice does not offer ended up on a live page on 2026-08-14.
-            Replace this block with their words, then delete the notice.
+            Their words go in CONSULT.whatToExpect; the notice shows only
+            while that is unset.
             --------------------------------------------------------------- */}
-        <section className="tsec" data-awaiting-copy>
-          <h2>What to expect</h2>
-          <p className="tsec-empty">
-            Awaiting copy from the practice. This section stays empty until
-            {' '}{CONSULT.practice} describes the consultation in their own words.
-          </p>
-        </section>
+        {EXPECT ? (
+          <section className="tsec">
+            <h2>What to expect</h2>
+            <p className="thanks-sub">{EXPECT}</p>
+          </section>
+        ) : (
+          <section className="tsec" data-awaiting-copy>
+            <h2>What to expect</h2>
+            <p className="tsec-empty">
+              Awaiting copy from the practice. This section stays empty until
+              {' '}{CONSULT.practice} describes the consultation in their own words.
+            </p>
+          </section>
+        )}
 
         {/* ---------------------------------------------------------------
             TESTIMONIALS — INTENTIONALLY EMPTY.
@@ -126,13 +136,16 @@ export default async function ThankYou() {
             Needs real, attributable, release-covered patient words. Not
             writable here, and Google review text needs a working Places key
             plus Google's attribution requirements honoured.
+            CONSULT.hideTestimonials drops the whole section until then.
             --------------------------------------------------------------- */}
-        <section className="tsec" data-awaiting-copy>
-          <h2>What patients say</h2>
-          <p className="tsec-empty">
-            Awaiting real testimonials with marketing releases on file.
-          </p>
-        </section>
+        {!HIDE_TESTIMONIALS && (
+          <section className="tsec" data-awaiting-copy>
+            <h2>What patients say</h2>
+            <p className="tsec-empty">
+              Awaiting real testimonials with marketing releases on file.
+            </p>
+          </section>
+        )}
 
         {posts.length > 0 && (
           <section className="tsec">
